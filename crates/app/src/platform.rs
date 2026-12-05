@@ -13,7 +13,7 @@ pub fn runtime() -> &'static Runtime {
         tokio::runtime::Builder::new_multi_thread()
             .enable_all()
             .worker_threads(2)
-            .thread_name("rustagent-rt")
+            .thread_name("harness-rt")
             .build()
             .expect("构建 tokio runtime 失败")
     })
@@ -25,7 +25,7 @@ pub fn init_logging() {
         let _ = android_logger::init_once(
             android_logger::Config::default()
                 .with_max_level(log::LevelFilter::Info)
-                .with_tag("rustagent"),
+                .with_tag("mobileharness"),
         );
     }
     #[cfg(not(target_os = "android"))]
@@ -63,15 +63,15 @@ pub fn data_dir() -> std::path::PathBuf {
 #[cfg(target_os = "android")]
 pub fn android_entry(app: android_activity::AndroidApp) {
     init_logging();
-    log::info!("RustAgent android_main 启动");
+    log::info!("MobileHarness android_main 启动");
 
-    if let Err(e) = rustagent_tools_device::init_with_app(&app) {
+    if let Err(e) = harness_tools_device::init_with_app(&app) {
         log::error!("JNI 初始化失败: {e:#}");
     }
     let _ = ANDROID_APP.set(app);
 
     eframe::run_native(
-        "RustAgent",
+        "MobileHarness",
         eframe::NativeOptions {
             android_app: Some(ANDROID_APP.get().expect("app").clone()),
             renderer: eframe::Renderer::Glow,
@@ -85,10 +85,10 @@ pub fn android_entry(app: android_activity::AndroidApp) {
 #[cfg(not(target_os = "android"))]
 pub fn desktop_entry() {
     init_logging();
-    log::info!("RustAgent 桌面模式启动");
+    log::info!("MobileHarness 桌面模式启动");
 
     eframe::run_native(
-        "RustAgent (desktop)",
+        "MobileHarness (desktop)",
         eframe::NativeOptions {
             viewport: egui_viewport(),
             renderer: eframe::Renderer::Glow,

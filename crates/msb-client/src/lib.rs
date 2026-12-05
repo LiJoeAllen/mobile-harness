@@ -1,6 +1,6 @@
-//! rustagent-msb-client —— 远程 microsandbox 网关客户端 + `sandbox_run` 工具。
+//! harness-msb-client —— 远程 microsandbox 网关客户端 + `sandbox_run` 工具。
 //!
-//! App 侧通过 HTTP 调用宿主机上的 rustagent-msb-gateway，把不可信代码
+//! App 侧通过 HTTP 调用宿主机上的 harness-msb-gateway，把不可信代码
 //! 丢进 microVM 执行。模拟器内网关地址用 `http://10.0.2.2:<port>`。
 
 use std::sync::Arc;
@@ -8,7 +8,7 @@ use std::time::Duration;
 
 use anyhow::{anyhow, Context, Result};
 use async_trait::async_trait;
-use rustagent_core::{Tool, ToolRegistry};
+use harness_core::{Tool, ToolRegistry};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 

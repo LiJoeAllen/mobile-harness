@@ -1,13 +1,13 @@
 [package]
-name = "rustagent-desktop"
+name = "harness-desktop"
 description = "桌面调试入口：复用 crates/app 的 egui UI（设备工具为 stub）"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 
 [[bin]]
-name = "rustagent-desktop"
+name = "harness-desktop"
 path = "src/main.rs"
 
 [dependencies]
-rustagent = { path = "../app" }
+harness = { package = "mobile-harness", path = "../app" }

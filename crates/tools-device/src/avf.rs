@@ -21,7 +21,7 @@ use async_trait::async_trait;
 use jni::objects::{JObject, JValue};
 use jni::sys::jint;
 use jni::JNIEnv;
-use rustagent_core::ToolRegistry;
+use harness_core::ToolRegistry;
 use serde_json::json;
 
 use crate::jni_glue::{self, jerr, with_env};
@@ -41,7 +41,7 @@ fn conn_slot() -> &'static Arc<Mutex<Option<TcpStream>>> {
 /// 启动时调用：开启宿主监听（接受 guest 出站连接）
 pub fn init_probe() {
     std::thread::Builder::new()
-        .name("rustagent-vm-listen".into())
+        .name("harness-vm-listen".into())
         .spawn(|| {
             let listener = match std::net::TcpListener::bind(("127.0.0.1", HOST_LISTEN_PORT)) {
                 Ok(l) => l,
@@ -191,7 +191,7 @@ fn ensure_vm_started(env: &mut JNIEnv, act: &JObject) -> Result<()> {
         .l()
         .map_err(|e| jerr(env, e))?;
 
-    let vm_name = env.new_string("rustagent-vm").map_err(|e| jerr(env, e))?.into();
+    let vm_name = env.new_string("harness-vm").map_err(|e| jerr(env, e))?.into();
     let vm = env
         .call_method(
             &vmm,
@@ -292,7 +292,7 @@ pub fn register_all(reg: &mut ToolRegistry) {
 }
 
 #[async_trait]
-impl rustagent_core::Tool for VmStatusTool {
+impl harness_core::Tool for VmStatusTool {
     fn name(&self) -> &str {
         "vm_status"
     }
@@ -317,7 +317,7 @@ impl rustagent_core::Tool for VmStatusTool {
 }
 
 #[async_trait]
-impl rustagent_core::Tool for VmExecTool {
+impl harness_core::Tool for VmExecTool {
     fn name(&self) -> &str {
         "vm_exec"
     }

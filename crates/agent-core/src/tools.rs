@@ -362,7 +362,7 @@ mod tests {
 
     #[tokio::test]
     async fn fs_tools_roundtrip() {
-        let root = std::env::temp_dir().join(format!("rustagent-test-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("harness-test-{}", std::process::id()));
         tokio::fs::create_dir_all(&root).await.unwrap();
 
         let write = FsWriteTool { root: root.clone() };

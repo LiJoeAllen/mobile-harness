@@ -1,4 +1,4 @@
-//! rustagent-avf-payload —— Microdroid VM 内的静态执行器。
+//! harness-avf-payload —— Microdroid VM 内的静态执行器。
 //!
 //! 由 cargo-ndk 交叉编译为 aarch64 静态 ELF，作为 AVF 非保护 VM 的
 //! binary payload 执行。对外提供三种通道（任一可用即可）：

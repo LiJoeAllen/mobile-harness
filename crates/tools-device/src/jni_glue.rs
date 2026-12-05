@@ -47,7 +47,7 @@ pub fn init(app: &android_activity::AndroidApp) -> Result<()> {
 
     let act_ref = activity.clone();
     std::thread::Builder::new()
-        .name("rustagent-jni".into())
+        .name("harness-jni".into())
         .spawn(move || {
             let vm = match unsafe { JavaVM::from_raw(vm_ptr.0.cast()) } {
                 Ok(v) => v,

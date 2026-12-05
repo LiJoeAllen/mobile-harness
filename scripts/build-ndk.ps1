@@ -25,16 +25,16 @@ New-Item -ItemType Directory -Force "$dstRoot\arm64-v8a" | Out-Null
 New-Item -ItemType Directory -Force "$dstRoot\x86_64-linux-android" | Out-Null
 
 if ($Release) {
-    cargo ndk -t arm64-v8a --platform 35 build --profile payload -p rustagent-avf-payload
+    cargo ndk -t arm64-v8a --platform 35 build --profile payload -p harness-avf-payload
     if ($LASTEXITCODE -ne 0) { throw "avf-payload(arm64) 构建失败" }
     Copy-Item "target\arm64-linux-android\payload\avf-payload" "$dstRoot\arm64-v8a\libavf_payload.so" -Force
 } else {
-    cargo ndk -t arm64-v8a --platform 35 build -p rustagent-avf-payload
+    cargo ndk -t arm64-v8a --platform 35 build -p harness-avf-payload
     if ($LASTEXITCODE -ne 0) { throw "avf-payload(arm64) 构建失败" }
     Copy-Item "target\arm64-linux-android\debug\avf-payload" "$dstRoot\arm64-v8a\libavf_payload.so" -Force
 }
 # x86_64（模拟器无 AVF，但 cargo-apk 会对所有 build_targets 调 runtime_libs，目录需存在）
-cargo ndk -t x86_64 --platform 35 build -p rustagent-avf-payload
+cargo ndk -t x86_64 --platform 35 build -p harness-avf-payload
 if ($LASTEXITCODE -ne 0) { throw "avf-payload(x86_64) 构建失败" }
 Copy-Item "target\x86_64-linux-android\debug\avf-payload" "$dstRoot\x86_64-linux-android\libavf_payload.so" -Force
 $env:RUSTFLAGS = ""
@@ -42,7 +42,7 @@ $env:RUSTFLAGS = ""
 Write-Host "payload 已复制到 $dstRoot\<abi>\libavf_payload.so"
 
 Write-Host "== [2/2] cargo-ndk 构建 libmain.so（jniLibs 布局，供 Gradle 壳工程） =="
-cargo ndk -t arm64-v8a -o jniLibs $profile build -p rustagent
+cargo ndk -t arm64-v8a -o jniLibs $profile build -p mobile-harness
 if ($LASTEXITCODE -ne 0) { throw "libmain.so 构建失败" }
 
 Write-Host "`njniLibs:"

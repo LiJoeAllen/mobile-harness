@@ -1,6 +1,6 @@
-# RustAgent 🦀 — Android 原生智能体（全 Rust 技术栈）
+# MobileHarness 📱 — 移动端智能体 Harness（全 Rust 技术栈）
 
-一个完全用 Rust 实现的 Android 原生 AI 智能体 APK：
+一个完全用 Rust 实现的移动端智能体 Harness（Agent Harness）APK——设备能力、LLM 工具循环与沙箱执行的整体底座：
 
 - **UI**: egui（eframe，`android-native-activity` glue）
 - **智能体内核**: 纯 Rust —— OpenAI 兼容 API 的 SSE 流式客户端 + 工具循环（ReAct）
@@ -14,8 +14,8 @@
 
 ```
 crates/
-├── app/               # egui UI + android_main 入口（cdylib；内嵌 Noto Sans SC 中文字体）
-├── desktop/           # 桌面调试入口 bin（cargo run -p rustagent-desktop）
+├── app/               # egui UI + android_main 入口（package mobile-harness，lib harness）
+├── desktop/           # 桌面调试入口 bin（cargo run -p harness-desktop）
 ├── agent-core/        # LLM 客户端 / 工具注册表与循环 / redb 持久化
 ├── tools-device/      # JNI 原生能力工具 + AVF 宿主集成（vm_exec/vm_status）
 ├── msb-client/        # 远程网关客户端 + sandbox_run 工具
@@ -47,7 +47,7 @@ scripts/
 ### 1. 桌面调试 UI（Windows）
 
 ```bash
-cargo run -p rustagent-desktop
+cargo run -p harness-desktop
 ```
 
 设备工具为 stub（报错提示），UI/LLM/会话逻辑与 Android 完全一致。
@@ -60,13 +60,13 @@ powershell -File scripts\build-apk.ps1 -Release   # release
 powershell -File scripts\build-apk.ps1 -Run       # 构建并部署到已连接设备
 ```
 
-或直接：`cargo apk run -p rustagent`
+或直接：`cargo apk run -p mobile-harness`
 
 ### 3. 远程沙箱网关（宿主机）
 
 ```powershell
 # Windows 需先启用 Windows Hypervisor Platform（WHP）
-cargo run -p rustagent-msb-gateway -- --port 8765 --token my-secret
+cargo run -p harness-msb-gateway -- --port 8765 --token my-secret
 ```
 
 App「设置」里网关 URL 填：
@@ -83,7 +83,7 @@ App「设置」里网关 URL 填：
 ### 3.1 端到端联调（无需真实 LLM Key）
 
 ```bash
-cargo run -p rustagent-msb-gateway --example mock_llm -- --port 9999
+cargo run -p harness-msb-gateway --example mock_llm -- --port 9999
 adb reverse tcp:9999 tcp:9999
 ```
 
@@ -104,7 +104,7 @@ powershell -File scripts\build-ndk.ps1 -Release
 ### 5. 测试
 
 ```bash
-cargo test -p rustagent-core    # 工具循环 / SSE / 存储单元测试
+cargo test -p harness-core    # 工具循环 / SSE / 存储单元测试
 ```
 
 ## App 配置
@@ -124,7 +124,7 @@ cargo test -p rustagent-core    # 工具循环 / SSE / 存储单元测试
 - ✅ 沉浸式全屏（JNI setSystemUiVisibility）、软键盘弹出/输入（show_soft_input）
 - ✅ 设置持久化（redb），重启保留；工具集按网关配置动态重建
 - ✅ mock LLM 全链路：SSE 流式 → fs_write 工具调用 → 结果回传 → 最终回答渲染
-- ✅ 工具真实落盘：`/data/data/dev.rustagent.app/files/notes.txt` 内容正确
+- ✅ 工具真实落盘：`/data/data/dev.mobileharness.app/files/notes.txt` 内容正确
 - ✅ microsandbox 网关：create → exec（`uname -m` → x86_64，真实 microVM）→ stop
 - ✅ cargo-ndk 构建 AVF payload：aarch64 静态 ELF（for Android 35）
 

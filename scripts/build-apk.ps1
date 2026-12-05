@@ -1,4 +1,4 @@
-# rustagent APK 构建脚本（cargo-apk 主管线）
+# mobile-harness APK 构建脚本（cargo-apk 主管线）
 # 用法: powershell -File scripts\build-apk.ps1 [-Release] [-Run]
 param(
     [switch]$Release,
@@ -18,11 +18,11 @@ Set-Location "$PSScriptRoot\.."
 
 if ($Run) {
     # 构建并部署到已连接设备/模拟器
-    if ($Release) { cargo apk run --release -p rustagent }
-    else          { cargo apk run -p rustagent }
+    if ($Release) { cargo apk run --release -p mobile-harness }
+    else          { cargo apk run -p mobile-harness }
 } else {
-    if ($Release) { cargo apk build --release -p rustagent }
-    else          { cargo apk build -p rustagent }
+    if ($Release) { cargo apk build --release -p mobile-harness }
+    else          { cargo apk build -p mobile-harness }
 
     Write-Host "`nAPK 产物:"
     Get-ChildItem -Recurse target\debug\apk, target\release\apk -ErrorAction SilentlyContinue |

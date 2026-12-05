@@ -1,5 +1,5 @@
 [package]
-name = "rustagent-msb-gateway"
+name = "harness-msb-gateway"
 description = "宿主侧 microsandbox 网关：axum 封装 microsandbox Rust SDK，供手机 App 调用"
 version.workspace = true
 edition.workspace = true

@@ -1,5 +1,5 @@
 [package]
-name = "rustagent-avf-payload"
+name = "harness-avf-payload"
 description = "AVF Microdroid VM 内的静态执行器：vsock/TCP JSON-RPC（exec、fs），由 cargo-ndk 交叉编译"
 version.workspace = true
 edition.workspace = true

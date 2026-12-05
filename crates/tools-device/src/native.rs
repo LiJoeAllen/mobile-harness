@@ -156,7 +156,7 @@ pub fn clipboard_set(env: &mut JNIEnv, act: &JObject, text: &str) -> Result<()> 
     if cm.is_null() {
         return Err(anyhow!("剪贴板服务不可用"));
     }
-    let label = to_java_string(env, "rustagent")?;
+    let label = to_java_string(env, "mobileharness")?;
     let content = to_java_string(env, text)?;
     let clip = env
         .call_static_method(

@@ -282,7 +282,7 @@ mod tests {
         reg.register(Arc::new(EchoTool));
 
         // 带持久化路径：验证消息落库
-        let dir = std::env::temp_dir().join(format!("rustagent-agent-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("harness-agent-{}", std::process::id()));
         let store = Arc::new(Store::open(dir.join("db.redb")).unwrap());
         let sess = store.create_session("t").unwrap();
 

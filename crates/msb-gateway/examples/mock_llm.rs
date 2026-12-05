@@ -4,7 +4,7 @@
 //! - 第 1 轮（历史里没有工具消息）：发起 fs_write 工具调用
 //! - 第 2 轮（已有工具结果）：给出最终回答
 //!
-//! 运行：cargo run -p rustagent-msb-gateway --example mock_llm -- --port 9999
+//! 运行：cargo run -p harness-msb-gateway --example mock_llm -- --port 9999
 //! App 设置：Base URL = http://127.0.0.1:9999/v1（配合 adb reverse tcp:9999）
 
 use axum::extract::State;
@@ -51,7 +51,7 @@ async fn completions(
         let call_id = format!("call_{}", CALL_ID.fetch_add(1, Ordering::Relaxed));
         let args = json!({
             "path": "notes.txt",
-            "content": "你好！这段文字由模拟器里的 RustAgent 通过 fs_write 工具写入。"
+            "content": "你好！这段文字由模拟器里的 MobileHarness 通过 fs_write 工具写入。"
         });
         let call_head = json!({
             "tool_calls": [{

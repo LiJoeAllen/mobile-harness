@@ -1,11 +1,11 @@
-//! 把原生能力包装成 [`rustagent_core::Tool`]，注册进工具表。
+//! 把原生能力包装成 [`harness_core::Tool`]，注册进工具表。
 
 #[cfg(target_os = "android")]
 use std::sync::Arc;
 
 use anyhow::{anyhow, Result};
 use async_trait::async_trait;
-use rustagent_core::ToolRegistry;
+use harness_core::ToolRegistry;
 use serde_json::{json, Value};
 
 #[cfg(target_os = "android")]
@@ -20,7 +20,7 @@ pub struct DeviceTool {
 }
 
 #[async_trait]
-impl rustagent_core::Tool for DeviceTool {
+impl harness_core::Tool for DeviceTool {
     fn name(&self) -> &str {
         self.name
     }
@@ -78,7 +78,7 @@ pub fn register_all(reg: &mut ToolRegistry) {
              desc: &'static str,
              schema: Value,
              run: Arc<dyn Fn(&str) -> Result<String> + Send + Sync>|
-     -> Arc<dyn rustagent_core::Tool> {
+     -> Arc<dyn harness_core::Tool> {
         Arc::new(DeviceTool {
             name,
             desc,

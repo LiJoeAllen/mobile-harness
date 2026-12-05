@@ -1,18 +1,18 @@
 //! egui 界面：会话侧栏 + 聊天流式渲染 + 设置页。
 //!
 //! UI 只做渲染与输入；所有智能体工作在 tokio runtime 里跑，
-//! 事件经 [`rustagent_core::AgentRun`] 推回 UI 线程。
+//! 事件经 [`harness_core::AgentRun`] 推回 UI 线程。
 
 use std::sync::Arc;
 
 use eframe::egui;
 use egui::{Color32, RichText, ScrollArea};
 
-use rustagent_core::{
+use harness_core::{
     rebuild_history, spawn_turn, AppSettings, AgentConfig, AgentEvent, AgentRun, LlmClient, Store,
     ToolRegistry,
 };
-use rustagent_msb_client::{GatewayClient, GatewayConfig, SandboxRunTool};
+use harness_msb_client::{GatewayClient, GatewayConfig, SandboxRunTool};
 
 #[derive(Clone, Copy, PartialEq)]
 enum Role {
@@ -46,7 +46,7 @@ pub struct App {
     store: Arc<Store>,
     settings: AppSettings,
     registry: Arc<ToolRegistry>,
-    sessions: Vec<rustagent_core::SessionMeta>,
+    sessions: Vec<harness_core::SessionMeta>,
     active_session: Option<u64>,
     view: Vec<ChatMsg>,
     input: String,
@@ -58,7 +58,7 @@ pub struct App {
 }
 
 const DEFAULT_SYSTEM_PROMPT: &str = "\
-你是 RustAgent，一个完全运行在用户 Android 设备上的智能体（Rust 原生实现）。
+你是 MobileHarness，一个完全运行在用户 Android 设备上的智能体（Rust 原生实现）。
 能力与约定：
 - fs_* 工具读写 App 私有存储（相对路径，不可越界）。
 - http_fetch 抓网页/调 API；sandbox_run 在远程 microVM 沙箱隔离执行不可信代码——
@@ -129,14 +129,14 @@ impl App {
     fn build_registry(settings: &AppSettings, data_dir: &std::path::Path) -> Arc<ToolRegistry> {
         let mut reg = ToolRegistry::new();
         let root = data_dir.to_path_buf();
-        reg.register(Arc::new(rustagent_core::FsReadTool { root: root.clone() }));
-        reg.register(Arc::new(rustagent_core::FsWriteTool { root: root.clone() }));
-        reg.register(Arc::new(rustagent_core::FsListTool { root: root.clone() }));
-        reg.register(Arc::new(rustagent_core::FsDeleteTool { root: root.clone() }));
-        reg.register(Arc::new(rustagent_core::HttpFetchTool));
-        reg.register(Arc::new(rustagent_core::ClockTool));
+        reg.register(Arc::new(harness_core::FsReadTool { root: root.clone() }));
+        reg.register(Arc::new(harness_core::FsWriteTool { root: root.clone() }));
+        reg.register(Arc::new(harness_core::FsListTool { root: root.clone() }));
+        reg.register(Arc::new(harness_core::FsDeleteTool { root: root.clone() }));
+        reg.register(Arc::new(harness_core::HttpFetchTool));
+        reg.register(Arc::new(harness_core::ClockTool));
 
-        rustagent_tools_device::register_all(&mut reg);
+        harness_tools_device::register_all(&mut reg);
 
         let gw = GatewayConfig {
             url: settings.gateway_url.clone(),
@@ -152,7 +152,7 @@ impl App {
         Arc::new(reg)
     }
 
-    fn session_meta(&self) -> Option<&rustagent_core::SessionMeta> {
+    fn session_meta(&self) -> Option<&harness_core::SessionMeta> {
         self.sessions.iter().find(|s| Some(s.id) == self.active_session)
     }
 
@@ -162,12 +162,12 @@ impl App {
         let Some(meta) = self.session_meta().cloned() else { return };
         for m in self.store.messages(meta.id) {
             match m.role {
-                rustagent_core::Role::User => self.view.push(ChatMsg {
+                harness_core::Role::User => self.view.push(ChatMsg {
                     role: Role::User,
                     text: m.content,
                     tool: None,
                 }),
-                rustagent_core::Role::Assistant => {
+                harness_core::Role::Assistant => {
                     let tool = m.tool_calls.first().map(|c| ToolCard {
                         name: c.name.clone(),
                         args: c.arguments.clone(),
@@ -184,14 +184,14 @@ impl App {
                         });
                     }
                 }
-                rustagent_core::Role::Tool => {
+                harness_core::Role::Tool => {
                     // 追加到最近一张同名片子
                     if let Some(card) = self.view.iter_mut().rev().find_map(|v| v.tool.as_mut()) {
                         card.result = m.content;
                         card.running = false;
                     }
                 }
-                rustagent_core::Role::System => self.view.push(ChatMsg {
+                harness_core::Role::System => self.view.push(ChatMsg {
                     role: Role::SystemNotice,
                     text: m.content,
                     tool: None,

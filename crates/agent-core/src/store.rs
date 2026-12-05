@@ -244,7 +244,7 @@ mod tests {
 
     #[test]
     fn settings_roundtrip() {
-        let dir = std::env::temp_dir().join(format!("rustagent-store-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("harness-store-{}", std::process::id()));
         let path = dir.join("db.redb");
         let _ = std::fs::remove_dir_all(&dir);
         {
@@ -265,7 +265,7 @@ mod tests {
 
     #[test]
     fn sessions_and_messages() {
-        let dir = std::env::temp_dir().join(format!("rustagent-sess-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("harness-sess-{}", std::process::id()));
         let path = dir.join("db.redb");
         let _ = std::fs::remove_dir_all(&dir);
         let store = Store::open(&path).unwrap();

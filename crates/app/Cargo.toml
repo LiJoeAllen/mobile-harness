@@ -1,6 +1,6 @@
 [package]
-name = "rustagent"
-description = "RustAgent — Android 原生智能体（egui UI + Rust 智能体内核）"
+name = "mobile-harness"
+description = "MobileHarness — Android 原生智能体（egui UI + Rust 智能体内核）"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -8,7 +8,7 @@ license.workspace = true
 # cdylib 即 APK 内的 native 库；cargo-apk 会按 lib 名写入 android.app.lib_name
 # （包内不放 [[bin]]：cargo-apk 不兼容 bin+cdylib 同包；桌面入口见 crates/desktop）
 [lib]
-name = "rustagent"
+name = "harness"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
@@ -18,9 +18,9 @@ log = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 anyhow = { workspace = true }
-rustagent-core = { path = "../agent-core" }
-rustagent-tools-device = { path = "../tools-device" }
-rustagent-msb-client = { path = "../msb-client" }
+harness-core = { path = "../agent-core" }
+harness-tools-device = { path = "../tools-device" }
+harness-msb-client = { path = "../msb-client" }
 
 [target.'cfg(target_os = "android")'.dependencies]
 android-activity = { workspace = true }
@@ -33,8 +33,8 @@ env_logger = { workspace = true }
 # cargo-apk 打包元数据（AndroidManifest 由此生成）
 # ---------------------------------------------------------------------------
 [package.metadata.android]
-package = "dev.rustagent.app"
-apk_name = "rustagent"
+package = "dev.mobileharness.app"
+apk_name = "mobile-harness"
 build_targets = ["aarch64-linux-android", "x86_64-linux-android"]
 # AVF payload（静态 ELF）：scripts/build-ndk.ps1 产出到该目录后随 APK 打包
 runtime_libs = "avf-runtime-libs"
@@ -49,7 +49,7 @@ min_sdk_version = 29
 target_sdk_version = 36
 
 [package.metadata.android.application]
-label = "RustAgent"
+label = "MobileHarness"
 
 # AVF：设备支持则启用，不支持不影响安装/运行
 [[package.metadata.android.uses_feature]]

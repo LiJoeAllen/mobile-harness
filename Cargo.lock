@@ -2629,6 +2629,80 @@ dependencies = [
 ]
 
 [[package]]
+name = "harness-avf-payload"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "vsock",
+]
+
+[[package]]
+name = "harness-core"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "futures-util",
+ "log",
+ "redb",
+ "reqwest 0.12.28",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tokio-util",
+]
+
+[[package]]
+name = "harness-desktop"
+version = "0.1.0"
+dependencies = [
+ "mobile-harness",
+]
+
+[[package]]
+name = "harness-msb-client"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "harness-core",
+ "log",
+ "reqwest 0.12.28",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "harness-msb-gateway"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "axum",
+ "futures-util",
+ "log",
+ "microsandbox",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "harness-tools-device"
+version = "0.1.0"
+dependencies = [
+ "android-activity",
+ "anyhow",
+ "async-trait",
+ "harness-core",
+ "jni 0.21.1",
+ "log",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "hashbrown"
 version = "0.16.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4084,6 +4158,24 @@ dependencies = [
  "log",
  "wasi",
  "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "mobile-harness"
+version = "0.1.0"
+dependencies = [
+ "android-activity",
+ "android_logger",
+ "anyhow",
+ "eframe",
+ "env_logger",
+ "harness-core",
+ "harness-msb-client",
+ "harness-tools-device",
+ "log",
+ "serde",
+ "serde_json",
+ "tokio",
 ]
 
 [[package]]
@@ -5728,98 +5820,6 @@ dependencies = [
  "serde",
  "serde_json",
  "wasm-bindgen",
-]
-
-[[package]]
-name = "rustagent"
-version = "0.1.0"
-dependencies = [
- "android-activity",
- "android_logger",
- "anyhow",
- "eframe",
- "env_logger",
- "log",
- "rustagent-core",
- "rustagent-msb-client",
- "rustagent-tools-device",
- "serde",
- "serde_json",
- "tokio",
-]
-
-[[package]]
-name = "rustagent-avf-payload"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "vsock",
-]
-
-[[package]]
-name = "rustagent-core"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "async-trait",
- "futures-util",
- "log",
- "redb",
- "reqwest 0.12.28",
- "serde",
- "serde_json",
- "tokio",
- "tokio-util",
-]
-
-[[package]]
-name = "rustagent-desktop"
-version = "0.1.0"
-dependencies = [
- "rustagent",
-]
-
-[[package]]
-name = "rustagent-msb-client"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "async-trait",
- "log",
- "reqwest 0.12.28",
- "rustagent-core",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "rustagent-msb-gateway"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "axum",
- "futures-util",
- "log",
- "microsandbox",
- "serde",
- "serde_json",
- "tokio",
-]
-
-[[package]]
-name = "rustagent-tools-device"
-version = "0.1.0"
-dependencies = [
- "android-activity",
- "anyhow",
- "async-trait",
- "jni 0.21.1",
- "log",
- "rustagent-core",
- "serde",
- "serde_json",
- "tokio",
 ]
 
 [[package]]

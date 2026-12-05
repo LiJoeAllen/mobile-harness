@@ -1,10 +1,10 @@
-//! rustagent-msb-gateway —— 宿主侧沙箱网关。
+//! harness-msb-gateway —— 宿主侧沙箱网关。
 //!
 //! 跑在有硬件虚拟化的机器上（Windows WHP / Linux KVM / macOS Apple Silicon），
 //! 用 microsandbox Rust SDK 管理 microVM；手机 App 通过 HTTP 调用。
 //!
 //! ```text
-//! cargo run -p rustagent-msb-gateway -- --port 8765 --token my-secret
+//! cargo run -p harness-msb-gateway -- --port 8765 --token my-secret
 //! ```
 //!
 //! 端点：
@@ -107,7 +107,7 @@ fn check_auth(state: &AppState, headers: &HeaderMap) -> Result<(), axum::respons
 }
 
 async fn health() -> impl IntoResponse {
-    Json(serde_json::json!({ "ok": true, "service": "rustagent-msb-gateway", "version": env!("CARGO_PKG_VERSION") }))
+    Json(serde_json::json!({ "ok": true, "service": "harness-msb-gateway", "version": env!("CARGO_PKG_VERSION") }))
 }
 
 async fn create_sandbox(
@@ -220,7 +220,7 @@ async fn main() -> anyhow::Result<()> {
             "--port" => port = args.next().and_then(|v| v.parse().ok()).unwrap_or(port),
             "--token" => token = args.next(),
             "--help" | "-h" => {
-                println!("用法: rustagent-msb-gateway [--port 8765] [--token <secret>]");
+                println!("用法: harness-msb-gateway [--port 8765] [--token <secret>]");
                 println!("前置条件: Windows 需启用 WHP；Linux 需 KVM；macOS 需 Apple Silicon。");
                 return Ok(());
             }
@@ -239,7 +239,7 @@ async fn main() -> anyhow::Result<()> {
 
     let addr = std::net::SocketAddr::from(([0, 0, 0, 0], port));
     let listener = tokio::net::TcpListener::bind(addr).await?;
-    println!("rustagent-msb-gateway 监听 http://{addr}");
+    println!("harness-msb-gateway 监听 http://{addr}");
     println!("提示: 模拟器内请使用 http://10.0.2.2:{port} 访问宿主机");
     axum::serve(listener, app).await?;
     Ok(())

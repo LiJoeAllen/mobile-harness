@@ -1,4 +1,4 @@
-/// 桌面调试入口：`cargo run -p rustagent-desktop`
+/// 桌面调试入口：`cargo run -p harness-desktop`
 fn main() {
-    rustagent::run_desktop();
+    harness::run_desktop();
 }

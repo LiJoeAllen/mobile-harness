@@ -1,4 +1,4 @@
-//! rustagent-core —— 智能体内核。
+//! harness-core —— 智能体内核。
 //!
 //! - [`llm`]：OpenAI 兼容 SSE 流式客户端
 //! - [`tools`]：`Tool` trait + 注册表（fs/http/clock 内置工具）

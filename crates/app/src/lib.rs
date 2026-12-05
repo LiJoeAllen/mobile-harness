@@ -1,8 +1,8 @@
-//! RustAgent —— Android 原生智能体。
+//! MobileHarness —— Android 原生智能体。
 //!
 //! 全 Rust 技术栈：
 //! - UI：egui（eframe，android-native-activity glue）
-//! - 智能体：[`rustagent_core`]（LLM SSE 流式 + 工具循环）
+//! - 智能体：[`harness_core`]（LLM SSE 流式 + 工具循环）
 //! - 沙箱：远程 microsandbox 网关 / 设备端 AVF Microdroid microVM
 
 pub mod platform;

@@ -1,8 +1,8 @@
-//! rustagent-tools-device —— Android 原生能力工具集。
+//! harness-tools-device —— Android 原生能力工具集。
 //!
 //! - [`jni_glue`]：JNI 服务线程（Looper 化，可弹 Toast）
 //! - [`native`]：各能力的 JNI 实现
-//! - [`tools`]：包装为 [`rustagent_core::Tool`]（桌面 stub 报错）
+//! - [`tools`]：包装为 [`harness_core::Tool`]（桌面 stub 报错）
 //! - [`avf`]：AVF/Microdroid 本地沙箱宿主集成（Android 15+，M5）
 
 #[cfg(target_os = "android")]
@@ -24,7 +24,7 @@ pub fn init_with_app(app: &android_activity::AndroidApp) -> anyhow::Result<()> {
 }
 
 /// 注册全部设备工具（桌面为 stub，报错文案一致）
-pub fn register_all(reg: &mut rustagent_core::ToolRegistry) {
+pub fn register_all(reg: &mut harness_core::ToolRegistry) {
     tools::register_all(reg);
     #[cfg(target_os = "android")]
     avf::register_all(reg);

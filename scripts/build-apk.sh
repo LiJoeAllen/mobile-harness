@@ -13,8 +13,8 @@ cd "$(dirname "$0")/.."
 MODE="${1:-build}"   # build | run | release | run-release
 
 case "$MODE" in
-  run)          cargo apk run -p rustagent ;;
-  run-release)  cargo apk run --release -p rustagent ;;
-  release)      cargo apk build --release -p rustagent ;;
-  *)            cargo apk build -p rustagent ;;
+  run)          cargo apk run -p mobile-harness ;;
+  run-release)  cargo apk run --release -p mobile-harness ;;
+  release)      cargo apk build --release -p mobile-harness ;;
+  *)            cargo apk build -p mobile-harness ;;
 esac
