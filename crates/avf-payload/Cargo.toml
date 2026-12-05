@@ -1,0 +1,18 @@
+[package]
+name = "rustagent-avf-payload"
+description = "AVF Microdroid VM 内的静态执行器：vsock/TCP JSON-RPC（exec、fs），由 cargo-ndk 交叉编译"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "avf-payload"
+path = "src/main.rs"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+# vsock 仅在 Linux/Android 内核环境可用（payload 运行于 Microdroid guest）
+[target.'cfg(target_os = "android")'.dependencies]
+vsock = { workspace = true }

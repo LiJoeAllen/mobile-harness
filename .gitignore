@@ -1,0 +1,16 @@
+/target
+**/target
+*.apk
+*.keystore
+/jniLibs
+Cargo.lock.bak
+/target
+**/target
+*.apk
+*.keystore
+/jniLibs
+apk_build.log
+*.png
+.v2c/
+.video_agent/
+.zcode/

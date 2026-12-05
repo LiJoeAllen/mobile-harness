@@ -1,0 +1,16 @@
+[package]
+name = "rustagent-msb-gateway"
+description = "宿主侧 microsandbox 网关：axum 封装 microsandbox Rust SDK，供手机 App 调用"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+axum = { workspace = true }
+tokio = { workspace = true }
+microsandbox = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+log = { workspace = true }
+futures-util = { workspace = true }

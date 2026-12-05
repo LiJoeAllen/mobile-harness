@@ -1,0 +1,18 @@
+[package]
+name = "rustagent-core"
+description = "智能体内核：LLM SSE 流式客户端、工具注册表/循环、会话与设置持久化"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+tokio = { workspace = true }
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+async-trait = { workspace = true }
+redb = { workspace = true }
+log = { workspace = true }
+futures-util = { workspace = true }
+tokio-util = { workspace = true }

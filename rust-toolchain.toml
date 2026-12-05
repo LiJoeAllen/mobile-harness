@@ -1,0 +1,4 @@
+# 固定工具链，保证团队成员/CI 构建一致。
+# nightly 通道已预装 aarch64-linux-android / x86_64-linux-android target。
+[toolchain]
+channel = "nightly"

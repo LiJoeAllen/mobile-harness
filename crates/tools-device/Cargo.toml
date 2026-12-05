@@ -1,0 +1,19 @@
+[package]
+name = "rustagent-tools-device"
+description = "Android 原生能力工具（JNI）：剪贴板/震动/传感器/网络/电池/应用列表/通讯录/短信/通话记录/权限"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+async-trait = { workspace = true }
+tokio = { workspace = true }
+log = { workspace = true }
+rustagent-core = { path = "../agent-core" }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = { workspace = true }
+android-activity = { workspace = true }

@@ -1,0 +1,81 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/app",
+    "crates/desktop",
+    "crates/agent-core",
+    "crates/tools-device",
+    "crates/msb-client",
+    "crates/msb-gateway",
+    "crates/avf-payload",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+# ---- UI ----
+eframe = { version = "0.38", default-features = false, features = [
+    "glow",
+    "default_fonts",
+    "android-native-activity",
+] }
+android-activity = { version = "0.6", features = ["native-activity"] }
+
+# ---- async / net ----
+tokio = { version = "1", features = [
+    "rt-multi-thread",
+    "macros",
+    "sync",
+    "time",
+    "io-util",
+    "net",
+] }
+reqwest = { version = "0.12", default-features = false, features = [
+    "rustls-tls",
+    "json",
+    "stream",
+] }
+axum = "0.8"
+futures-util = "0.3"
+async-trait = "0.1"
+
+# ---- serial / err / log ----
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+log = "0.4"
+env_logger = "0.11"
+android_logger = "0.14"
+tokio-util = { version = "0.7", features = ["rt"] }
+
+# ---- storage ----
+redb = "2"
+
+# ---- android 平台 ----
+# 与 android-activity 0.6 内部使用的 jni 版本对齐，保证 JavaVM/jni_sys 类型统一
+jni = "0.21"
+
+# ---- microsandbox ----
+microsandbox = "0.8.4"
+
+# ---- avf payload（VM 内） ----
+vsock = "0.5"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
+
+# AVF payload 专用：极致压缩体积（cargo ndk build --profile payload）
+[profile.payload]
+inherits = "release"
+opt-level = "z"
+lto = true
+
+[profile.dev.package."*"]
+# 依赖用 O2 编译，UI 在 debug 下也不卡
+opt-level = 2

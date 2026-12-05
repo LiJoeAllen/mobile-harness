@@ -1,0 +1,17 @@
+# 本机 Android SDK / NDK / JDK 路径（cargo-apk 与 cargo-ndk 都会读取）。
+# 如路径不同请按需修改。
+[env]
+ANDROID_HOME = "D:\\Users\\JoeAllen\\AppData\\Local\\Android\\Sdk"
+ANDROID_SDK_ROOT = "D:\\Users\\JoeAllen\\AppData\\Local\\Android\\Sdk"
+NDK_HOME = "D:\\Users\\JoeAllen\\AppData\\Local\\Android\\Sdk\\ndk\\28.2.13676358"
+ANDROID_NDK_ROOT = "D:\\Users\\JoeAllen\\AppData\\Local\\Android\\Sdk\\ndk\\28.2.13676358"
+JAVA_HOME = "D:\\Users\\JoeAllen\\AppData\\Local\\Programs\\Android Studio\\jbr"
+
+[net]
+retry = 5
+
+# crates.io 下载较慢时，可取消注释启用本地代理（按需修改端口）：
+# [http]
+# proxy = "http://127.0.0.1:7897"
+# [https]
+# proxy = "http://127.0.0.1:7897"
